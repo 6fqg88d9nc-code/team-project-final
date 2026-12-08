@@ -21,6 +21,7 @@
             <a href="#gallery">Галерея</a>
             <a href="#about">Жоба туралы</a>
             <a class="nav-favorites" href="#gallery">Таңдаулылар <span id="favoriteCountNav">0</span></a>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Жарық режимге ауысу" aria-pressed="false">☀️ Жарық</button>
         </nav>
     </header>
 
@@ -52,7 +53,6 @@
         <section class="gallery-section" id="gallery" aria-labelledby="galleryTitle">
             <div class="section-heading">
                 <div><p class="eyebrow">КЕЙІПКЕРЛЕР ЖИНАҒЫ</p><h2 id="galleryTitle">Батырлар галереясы</h2></div>
-                <p class="result-count" id="resultCount" aria-live="polite">9 батыр көрсетілді</p>
             </div>
 
             <div class="gallery-tools">
@@ -78,15 +78,6 @@
                 <button class="filter-btn favorites-filter" type="button" data-filter="favorites" aria-pressed="false"><span aria-hidden="true">♡</span> Таңдаулылар <span id="favoriteFilterCount">0</span></button>
                 <button class="reset-btn" id="resetFilters" type="button">Барлығын көрсету</button>
             </div>
-
-            <nav class="hero-navigation" aria-label="Батырларға жылдам өту">
-                <span>Жылдам өту</span>
-                <a href="#hero-spider-man">Өрмекші адам</a><a href="#hero-iron-man">Темір адам</a>
-                <a href="#hero-batman">Бэтмен</a><a href="#hero-captain-america">Капитан Америка</a>
-                <a href="#hero-wonder-woman">Ғажайып әйел</a><a href="#hero-thor">Тор</a>
-                <a href="#hero-superman">Супермен</a><a href="#hero-hulk">Халк</a>
-                <a href="#hero-black-widow">Қара жесір</a>
-            </nav>
 
             <div class="heroes-grid" id="heroesGrid">
                 <article class="hero-card" id="hero-spider-man" data-universe="Marvel" data-name="Өрмекші адам" data-alias="spider-man peter parker">

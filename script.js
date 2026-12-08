@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
     const clearSearchButton = document.getElementById('clearSearch');
     const sortSelect = document.getElementById('sortSelect');
-    const resultCount = document.getElementById('resultCount');
+    const themeToggle = document.getElementById('themeToggle');
     const noResults = document.getElementById('noResults');
     const overlay = document.getElementById('modalOverlay');
     const modal = overlay.querySelector('.modal');
@@ -13,6 +13,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalText = document.getElementById('modalText');
     const toast = document.getElementById('toast');
     const favoriteStorageKey = 'batyrlar-alemi-favorites-v1';
+    const themeStorageKey = 'batyrlar-alemi-theme-v1';
+
+    function readTheme() {
+        try {
+            return localStorage.getItem(themeStorageKey) === 'light' ? 'light' : 'dark';
+        } catch {
+            return 'dark';
+        }
+    }
+
+    function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+        themeToggle.textContent = isLight ? '🌙 Қараңғы' : '☀️ Жарық';
+        themeToggle.setAttribute('aria-label', isLight ? 'Қараңғы режимге ауысу' : 'Жарық режимге ауысу');
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+        document.querySelector('meta[name="theme-color"]').content = isLight ? '#f3f5fa' : '#101523';
+    }
 
     let currentFilter = 'all';
     let toastTimer;
@@ -93,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (visible) shown += 1;
         });
 
-        resultCount.textContent = `${shown} батыр көрсетілді`;
         noResults.hidden = shown !== 0;
         clearSearchButton.hidden = searchInput.value.length === 0;
         filterButtons.forEach(button => {
@@ -150,6 +167,16 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.focus();
     });
     sortSelect.addEventListener('change', applyFilters);
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+        try {
+            localStorage.setItem(themeStorageKey, nextTheme);
+        } catch {
+            showToast('Тақырыпты сақтау мүмкін болмады. Режим осы бет ашық кезде жұмыс істейді.');
+        }
+    });
+    applyTheme(readTheme());
     document.getElementById('resetFilters').addEventListener('click', () => resetFilters());
     document.getElementById('emptyReset').addEventListener('click', () => resetFilters({ focusSearch: true }));
     document.querySelector('.nav-favorites').addEventListener('click', () => {
@@ -208,16 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 event.preventDefault();
                 first.focus();
             }
-        }
-    });
-
-    document.querySelector('.hero-navigation').addEventListener('click', event => {
-        const link = event.target.closest('a[href^="#hero-"]');
-        if (!link) return;
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target?.hidden) {
-            resetFilters();
-            requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }));
         }
     });
 
