@@ -13,4 +13,6 @@ jobs:
         run: |
           test -f index.html
           test -f khais-favorite-hero.html
+          test -f script.js
+          test -f favorite-hero.js
           echo "HTML project files were found"

@@ -3,29 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Қатысушының сүйікті кейіпкері</title>
+    <meta name="theme-color" content="#101523">
+    <title>Өрмекші адам | Батырлар әлемі</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .favorite-hero {
-            max-width: 760px;
-            margin: 3rem auto;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, .2);
-            border-radius: 1rem;
-            background: rgba(12, 18, 38, .86);
-            color: #fff;
-            line-height: 1.7;
-        }
-        .favorite-hero a { color: #8ed8ff; }
+        .profile-main { min-height: calc(100vh - 170px); display: grid; place-items: center; padding: 44px 0; }
+        .profile-card { width: min(900px, 100%); display: grid; grid-template-columns: .8fr 1.2fr; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, #182033, #10151f); box-shadow: 0 24px 70px rgba(0,0,0,.3); }
+        .profile-art { min-height: 440px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 43%, rgba(239,199,120,.25), transparent 42%), linear-gradient(145deg, #26334a, #111722); }
+        .profile-art::before, .profile-art::after { content: ''; position: absolute; width: 290px; aspect-ratio: 1; border: 1px solid rgba(239,199,120,.25); border-radius: 50%; }
+        .profile-art::after { width: 215px; border-color: rgba(139,169,255,.25); }
+        .profile-icon { z-index: 1; font-size: 120px; filter: drop-shadow(0 0 30px rgba(239,199,120,.4)); }
+        .profile-number { position: absolute; left: 20px; bottom: 18px; color: rgba(255,255,255,.4); font: 800 11px 'Manrope', sans-serif; letter-spacing: .18em; }
+        .profile-copy { align-self: center; padding: clamp(25px, 5vw, 54px); }
+        .profile-copy h1 { margin: 0; font: 800 clamp(36px, 5vw, 55px)/1.06 'Manrope', sans-serif; letter-spacing: -.05em; }
+        .profile-name { margin: 10px 0 22px; color: var(--blue); font-size: 14px; }
+        .profile-copy > p:not(.eyebrow):not(.profile-name) { color: var(--muted); font-size: 13px; line-height: 1.85; }
+        .profile-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 23px 0 27px; }
+        .profile-facts span { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--gold-bright); font-size: 10px; }
+        .profile-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+        .profile-favorite[aria-pressed="true"] { color: white; border-color: rgba(255,101,122,.55); background: rgba(255,101,122,.14); }
+        @media(max-width:650px) { .profile-card { grid-template-columns: 1fr; } .profile-art { min-height: 260px; } .profile-icon { font-size: 88px; } }
     </style>
 </head>
 <body>
-    <main class="favorite-hero">
-        <h1>Менің сүйікті кейіпкерім — Өрмекші адам</h1>
-        <p>Өрмекші адам — Marvel әлеміндегі батыр. Оның шын аты — Питер Паркер.</p>
-        <p>Ол өрмеле алады, қауіп-қатерді сезеді және торын пайдаланып адамдарға көмектеседі.</p>
-        <p>Маған бұл кейіпкер ұнайды, өйткені ол батыл, ақылды және өз күшін өзгелерді қорғауға жұмсайды.</p>
-        <p><a href="index.html">← Кейіпкерлер галереясына қайту</a></p>
+    <header class="site-header" id="top">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>БАТЫРЛАР <b>ӘЛЕМІ</b></span></a>
+        <nav class="top-nav" aria-label="Негізгі мәзір"><a href="index.html#gallery">Галерея</a><a href="index.html#about">Жоба туралы</a></nav>
+    </header>
+    <main class="profile-main">
+        <article class="profile-card">
+            <div class="profile-art" role="img" aria-label="Өрмекші адамның белгісі"><span class="profile-icon" aria-hidden="true">🕸️</span><span class="profile-number">MARVEL · 001</span></div>
+            <div class="profile-copy">
+                <p class="eyebrow">ҚАТЫСУШЫНЫҢ СҮЙІКТІ КЕЙІПКЕРІ</p>
+                <h1>Өрмекші адам</h1>
+                <p class="profile-name">Питер Паркер · Нью-Йорк қорғаушысы</p>
+                <p>Өрмекші адам — Marvel әлеміндегі батыр. Питер Паркер өрмелей алады, қауіп-қатерді сезеді және өрмек торын қолданады. Ол қала тұрғындарына көмектесіп, адамдарды қорғауға тырысады.</p>
+                <p>Бұл кейіпкер маған батылдығы, ақылы және өз күшін жақсылыққа жұмсайтыны үшін ұнайды. Ол қиындыққа қарамастан жауапкершіліктен қашпайды.</p>
+                <div class="profile-facts"><span>ӘЛЕМ: MARVEL</span><span>ҚАБІЛЕТІ: ӨРМЕЛЕУ</span><span>БЕЛГІСІ: ӨРМЕК</span></div>
+                <div class="profile-actions">
+                    <button class="button button-quiet profile-favorite" id="profileFavorite" type="button" aria-pressed="false">♡ Таңдаулыға қосу</button>
+                    <a class="button button-primary" href="index.html#hero-spider-man">Галереядағы беті ↗</a>
+                </div>
+            </div>
+        </article>
     </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>БАТЫРЛАР <b>ӘЛЕМІ</b></span></a><p>HTML · CSS · JavaScript оқу жобасы</p><a href="#top" class="back-top">Жоғарыға ↑</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="favorite-hero.js"></script>
 </body>
 </html>

@@ -19,7 +19,9 @@ jobs:
         run: |
           test -f index.html
           test -f khais-favorite-hero.html
-          echo "HTML файлдары табылды"
+          test -f script.js
+          test -f favorite-hero.js
+          echo "HTML және JavaScript файлдары табылды"
 
   deploy:
     needs: build

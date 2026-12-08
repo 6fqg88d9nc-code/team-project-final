@@ -1,107 +1,226 @@
-// ============================================
-//   Супергеройлар Галереясы — JavaScript
-// ============================================
-
 document.addEventListener('DOMContentLoaded', () => {
-
-    // ---------- Элементтер ----------
-    const cards       = document.querySelectorAll('.hero-card');
-    const filterBtns  = document.querySelectorAll('.filter-btn');
+    const grid = document.getElementById('heroesGrid');
+    const cards = [...document.querySelectorAll('.hero-card')];
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
     const searchInput = document.getElementById('searchInput');
-    const noResults   = document.getElementById('noResults');
-    const overlay     = document.getElementById('modalOverlay');
-    const modalTitle  = document.getElementById('modalTitle');
-    const modalText   = document.getElementById('modalText');
-    const modalClose  = document.getElementById('modalClose');
-    const modalOk     = document.getElementById('modalOk');
+    const clearSearchButton = document.getElementById('clearSearch');
+    const sortSelect = document.getElementById('sortSelect');
+    const resultCount = document.getElementById('resultCount');
+    const noResults = document.getElementById('noResults');
+    const overlay = document.getElementById('modalOverlay');
+    const modal = overlay.querySelector('.modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const toast = document.getElementById('toast');
+    const favoriteStorageKey = 'batyrlar-alemi-favorites-v1';
 
     let currentFilter = 'all';
-    let currentSearch = '';
+    let toastTimer;
+    let lastFocusedElement = null;
+    let favorites = readFavorites();
 
-    // ---------- Modal ашу ----------
-    function openModal(heroName) {
-        modalTitle.textContent = heroName;
-        modalText.textContent  = `Сіз ${heroName} кейіпкерін таңдадыңыз! 🚀✨`;
-        overlay.classList.add('show');
+    cards.forEach((card, index) => {
+        card.dataset.originalIndex = String(index);
+        const image = card.querySelector('img');
+        image.addEventListener('error', () => card.querySelector('.img-container').classList.add('image-broken'), { once: true });
+        if (image.complete && image.naturalWidth === 0) card.querySelector('.img-container').classList.add('image-broken');
+    });
+
+    function readFavorites() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(favoriteStorageKey) || '[]');
+            return new Set(Array.isArray(saved) ? saved : []);
+        } catch {
+            return new Set();
+        }
     }
 
-    // ---------- Modal жабу ----------
+    function saveFavorites() {
+        try {
+            localStorage.setItem(favoriteStorageKey, JSON.stringify([...favorites]));
+        } catch {
+            showToast('Таңдаулыларды сақтау мүмкін болмады. Браузердің сақтау рұқсатын тексер.');
+        }
+    }
+
+    function normalize(value) {
+        return value.toLocaleLowerCase('kk-KZ').trim().replace(/\s+/g, ' ');
+    }
+
+    function updateFavoriteButtons() {
+        cards.forEach(card => {
+            const name = card.dataset.name;
+            const button = card.querySelector('[data-favorite]');
+            const selected = favorites.has(name);
+            button.setAttribute('aria-pressed', String(selected));
+            button.textContent = selected ? '♥' : '♡';
+            button.setAttribute('aria-label', `${name} кейіпкерін ${selected ? 'таңдаулылардан алу' : 'таңдаулыға қосу'}`);
+            button.title = selected ? 'Таңдаулылардан алу' : 'Таңдаулыға қосу';
+        });
+
+        const count = String(favorites.size);
+        document.getElementById('favoriteCountNav').textContent = count;
+        document.getElementById('favoriteCountHero').textContent = count;
+        document.getElementById('favoriteFilterCount').textContent = count;
+    }
+
+    function applyFilters() {
+        const query = normalize(searchInput.value);
+        const sort = sortSelect.value;
+        const orderedCards = [...cards].sort((a, b) => {
+            if (sort === 'az') return a.dataset.name.localeCompare(b.dataset.name, 'kk');
+            if (sort === 'za') return b.dataset.name.localeCompare(a.dataset.name, 'kk');
+            return Number(a.dataset.originalIndex) - Number(b.dataset.originalIndex);
+        });
+
+        orderedCards.forEach(card => grid.appendChild(card));
+        let shown = 0;
+
+        cards.forEach(card => {
+            const universeMatch = currentFilter === 'all'
+                || card.dataset.universe === currentFilter
+                || (currentFilter === 'favorites' && favorites.has(card.dataset.name));
+            const searchableText = normalize([
+                card.dataset.name,
+                card.dataset.alias,
+                card.dataset.universe,
+                card.querySelector('.subtitle').textContent,
+                card.querySelector('.description').textContent
+            ].join(' '));
+            const searchMatch = query === '' || searchableText.includes(query);
+            const visible = universeMatch && searchMatch;
+            card.hidden = !visible;
+            if (visible) shown += 1;
+        });
+
+        resultCount.textContent = `${shown} батыр көрсетілді`;
+        noResults.hidden = shown !== 0;
+        clearSearchButton.hidden = searchInput.value.length === 0;
+        filterButtons.forEach(button => {
+            const active = button.dataset.filter === currentFilter;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+    }
+
+    function resetFilters({ focusSearch = false } = {}) {
+        currentFilter = 'all';
+        searchInput.value = '';
+        sortSelect.value = 'default';
+        applyFilters();
+        if (focusSearch) searchInput.focus();
+    }
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function openModal(card) {
+        if (!card) return;
+        lastFocusedElement = document.activeElement;
+        modalTitle.textContent = card.dataset.name;
+        modalText.textContent = `${card.querySelector('.description').textContent} Әлемі: ${card.dataset.universe}.`;
+        overlay.hidden = false;
+        document.body.classList.add('modal-open');
+        modal.focus();
+        showToast(`${card.dataset.name} таңдалды`);
+    }
+
     function closeModal() {
-        overlay.classList.remove('show');
+        if (overlay.hidden) return;
+        overlay.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
     }
 
-    modalClose.addEventListener('click', closeModal);
-    modalOk.addEventListener('click', closeModal);
-    overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
-    });
-
-    // ---------- Батырма басу ----------
-    document.querySelectorAll('.hero-btn').forEach(btn => {
-        btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const heroName = this.getAttribute('data-hero');
-            openModal(heroName);
-        });
-    });
-
-    // ---------- Карточка басу ----------
-    cards.forEach(card => {
-        card.addEventListener('click', function (e) {
-            if (e.target.classList.contains('hero-btn')) return;
-            const heroName = this.querySelector('h2').textContent;
-            openModal(heroName);
-        });
-    });
-
-    // ---------- Фильтр ----------
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentFilter = btn.getAttribute('data-filter');
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            currentFilter = button.dataset.filter;
             applyFilters();
         });
     });
 
-    // ---------- Іздеу ----------
-    searchInput.addEventListener('input', (e) => {
-        currentSearch = e.target.value.toLowerCase().trim();
+    searchInput.addEventListener('input', applyFilters);
+    clearSearchButton.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+    });
+    sortSelect.addEventListener('change', applyFilters);
+    document.getElementById('resetFilters').addEventListener('click', () => resetFilters());
+    document.getElementById('emptyReset').addEventListener('click', () => resetFilters({ focusSearch: true }));
+    document.querySelector('.nav-favorites').addEventListener('click', () => {
+        currentFilter = 'favorites';
         applyFilters();
     });
 
-    // ---------- Фильтр + іздеу логикасы ----------
-    function applyFilters() {
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const universe = card.getAttribute('data-universe');
-            const title    = card.querySelector('h2').textContent.toLowerCase();
-            const subtitle = card.querySelector('.subtitle').textContent.toLowerCase();
-
-            const matchesFilter = (currentFilter === 'all') || (universe === currentFilter);
-            const matchesSearch = currentSearch === '' ||
-                                  title.includes(currentSearch) ||
-                                  subtitle.includes(currentSearch);
-
-            if (matchesFilter && matchesSearch) {
-                card.style.display = 'flex';
-                card.style.animation = 'none';
-                setTimeout(() => { card.style.animation = ''; }, 10);
-                visibleCount++;
+    grid.addEventListener('click', event => {
+        const favoriteButton = event.target.closest('[data-favorite]');
+        if (favoriteButton) {
+            const card = favoriteButton.closest('.hero-card');
+            const name = card.dataset.name;
+            if (favorites.has(name)) {
+                favorites.delete(name);
+                showToast(`${name} таңдаулылардан алынды`);
             } else {
-                card.style.display = 'none';
+                favorites.add(name);
+                showToast(`${name} таңдаулыларға қосылды`);
             }
-        });
-
-        // Ештеңе табылмаса — хабарлама
-        if (visibleCount === 0) {
-            noResults.classList.add('show');
-        } else {
-            noResults.classList.remove('show');
+            saveFavorites();
+            updateFavoriteButtons();
+            applyFilters();
+            return;
         }
-    }
+
+        const selectButton = event.target.closest('[data-hero]');
+        if (selectButton) openModal(selectButton.closest('.hero-card'));
+    });
+
+    document.getElementById('randomHero').addEventListener('click', () => {
+        const visibleCards = cards.filter(card => !card.hidden);
+        if (visibleCards.length === 0) {
+            showToast('Алдымен сүзгіні өзгертіп көр.');
+            return;
+        }
+        openModal(visibleCards[Math.floor(Math.random() * visibleCards.length)]);
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalCloseSecondary').addEventListener('click', closeModal);
+    document.getElementById('modalOk').addEventListener('click', closeModal);
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeModal();
+        if (event.key === 'Tab' && !overlay.hidden) {
+            const controls = [...modal.querySelectorAll('button')];
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    document.querySelector('.hero-navigation').addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#hero-"]');
+        if (!link) return;
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target?.hidden) {
+            resetFilters();
+            requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+        }
+    });
+
+    updateFavoriteButtons();
+    applyFilters();
 });

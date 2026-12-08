@@ -3,197 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🦸 Супергеройлар Ғаламы</title>
+    <meta name="theme-color" content="#101523">
+    <meta name="description" content="Marvel мен DC әлемінің батырларын тауып, таңдаулыға сақтаңыз.">
+    <title>Батырлар әлемі | Интерактивті галерея</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="page-glow page-glow-one" aria-hidden="true"></div>
+    <div class="page-glow page-glow-two" aria-hidden="true"></div>
 
-    <!-- Жарық эффекттері -->
-    <div class="glow glow-1"></div>
-    <div class="glow glow-2"></div>
-    <div class="glow glow-3"></div>
-
-    <div class="container">
-        <header>
-            <h1>🦸 СУПЕРГЕРОЙЛАР ҒАЛАМЫ</h1>
-            <p>Сүйікті кейіпкеріңізді таңдаңыз</p>
-        </header>
-
-        <!-- Іздеу -->
-        <div class="search-box">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Кейіпкер атын іздеу...">
-        </div>
-
-        <!-- Фильтр батырмалары -->
-        <div class="filter-buttons">
-            <button class="filter-btn active" data-filter="all">Барлығы</button>
-            <button class="filter-btn" data-filter="Marvel">Marvel</button>
-            <button class="filter-btn" data-filter="DC">DC</button>
-        </div>
-
-        <!-- Карточкалар -->
-        <nav class="hero-navigation" aria-label="Кейіпкерлерге жылдам өту">
-            <span>Кейіпкерлерге жылдам өту:</span>
-            <a href="khais-favorite-hero.html">Қатысушының сүйікті кейіпкері</a>
-            <a href="#hero-spider-man">Человек-паук</a>
-            <a href="#hero-iron-man">Железный человек</a>
-            <a href="#hero-batman">Бэтмен</a>
-            <a href="#hero-captain-america">Капитан Америка</a>
-            <a href="#hero-wonder-woman">Чудо-женщина</a>
-            <a href="#hero-thor">Тор</a>
-            <a href="#hero-superman">Супермен</a>
-            <a href="#hero-hulk">Халк</a>
-            <a href="#hero-black-widow">Черная Вдова</a>
+    <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label="Басты бетке өту">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <span>БАТЫРЛАР <b>ӘЛЕМІ</b></span>
+        </a>
+        <nav class="top-nav" aria-label="Негізгі мәзір">
+            <a href="#gallery">Галерея</a>
+            <a href="#about">Жоба туралы</a>
+            <a class="nav-favorites" href="#gallery">Таңдаулылар <span id="favoriteCountNav">0</span></a>
         </nav>
-        <div class="heroes-grid" id="heroesGrid">
+    </header>
 
-            <!-- 1. Человек-паук -->
-            <div class="hero-card" id="hero-spider-man" data-universe="Marvel">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCMUCuzT3hGnh6jxkEsWyqltjVkd4YPoh2LKYp3QrG6A&s=10" alt="Человек-паук">
-                    <div class="universe-badge marvel">Marvel</div>
+    <main>
+        <section class="hero-banner" aria-labelledby="pageTitle">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> MARVEL · DC · СЕНІҢ ТАҢДАУЫҢ</p>
+                <h1 id="pageTitle">Өзіңе лайық<br><em>батырды тап.</em></h1>
+                <p class="hero-intro">Тоғыз аңыз кейіпкермен таныс. Ізде, әлемін таңда, ұнағандарын жүрекке сақта.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#gallery">Галереяны көру <span aria-hidden="true">↓</span></a>
+                    <button class="button button-quiet" id="randomHero" type="button"><span aria-hidden="true">✦</span> Кездейсоқ батыр</button>
                 </div>
-                <div class="content">
-                    <h2>Человек-паук</h2>
-                    <p class="subtitle">Питер Паркер</p>
-                    <p class="description">Керемет ептілік, өрмекші түйсігі және Нью-Йоркті қорғайды.</p>
-                    <button class="hero-btn" data-hero="Человек-паук">Таңдау</button>
+                <div class="hero-stats" aria-label="Галерея деректері">
+                    <div><strong id="heroTotal">9</strong><span>БАТЫР</span></div>
+                    <div><strong>2</strong><span>ӘЛЕМ</span></div>
+                    <div><strong id="favoriteCountHero">0</strong><span>ТАҢДАУЛЫ</span></div>
                 </div>
             </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+                <div class="hero-art-core"><span>✦</span></div>
+                <span class="art-label art-label-top">БАТЫРЛАР</span>
+                <span class="art-label art-label-bottom">ӘРЕКЕТКЕ ДАЙЫН</span>
+                <span class="art-spark spark-one">✧</span><span class="art-spark spark-two">✦</span>
+            </div>
+        </section>
 
-            <!-- 2. Железный человек -->
-            <div class="hero-card" id="hero-iron-man" data-universe="Marvel">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFgpaV9VzRE5FU2q5gv5eZS7AdWNSH2yKSQ98hN8egeA&s" alt="Железный человек">
-                    <div class="universe-badge marvel">Marvel</div>
-                </div>
-                <div class="content">
-                    <h2>Железный человек</h2>
-                    <p class="subtitle">Тони Старк</p>
-                    <p class="description">Жоғары технологиялық сауыттағы гениалды миллиардер.</p>
-                    <button class="hero-btn" data-hero="Железный человек">Таңдау</button>
-                </div>
+        <section class="gallery-section" id="gallery" aria-labelledby="galleryTitle">
+            <div class="section-heading">
+                <div><p class="eyebrow">КЕЙІПКЕРЛЕР ЖИНАҒЫ</p><h2 id="galleryTitle">Батырлар галереясы</h2></div>
+                <p class="result-count" id="resultCount" aria-live="polite">9 батыр көрсетілді</p>
             </div>
 
-            <!-- 3. Бэтмен -->
-            <div class="hero-card" id="hero-batman" data-universe="DC">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbZjkbRdOa5D7sRUWX0Pw1C1bCzMsgWYemOJZJMKqpJw&s=10" alt="Бэтмен">
-                    <div class="universe-badge dc">DC</div>
+            <div class="gallery-tools">
+                <div class="search-box">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <label class="visually-hidden" for="searchInput">Батырды іздеу</label>
+                    <input type="search" id="searchInput" placeholder="Атын немесе әлемін жаз..." autocomplete="off">
+                    <button class="clear-search" id="clearSearch" type="button" aria-label="Іздеуді тазалау" title="Тазалау" hidden>×</button>
                 </div>
-                <div class="content">
-                    <h2>Бэтмен</h2>
-                    <p class="subtitle">Брюс Уэйн</p>
-                    <p class="description">Готэмнің қараңғы рыцары, интеллекті мен ұрыс өнеріне сүйенеді.</p>
-                    <button class="hero-btn" data-hero="Бэтмен">Таңдау</button>
-                </div>
+                <label class="sort-control"><span>Реті</span>
+                    <select id="sortSelect" aria-label="Батырларды реттеу">
+                        <option value="default">Бастапқы</option>
+                        <option value="az">Аты бойынша</option>
+                        <option value="za">Кері ретпен</option>
+                    </select>
+                </label>
             </div>
 
-            <!-- 4. Капитан Америка -->
-            <div class="hero-card" id="hero-captain-america" data-universe="Marvel">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr3W1SkrNyaalAHPQ62VZv0PRL3WV-PNE7q81EnVBlQg&s=10" alt="Капитан Америка">
-                    <div class="universe-badge marvel">Marvel</div>
-                </div>
-                <div class="content">
-                    <h2>Капитан Америка</h2>
-                    <p class="subtitle">Стив Роджерс</p>
-                    <p class="description">Бірінші кек алушы, мызғымас ерік-жігер мен аты аңызға айналған қалқан.</p>
-                    <button class="hero-btn" data-hero="Капитан Америка">Таңдау</button>
-                </div>
+            <div class="filter-row" role="group" aria-label="Әлем бойынша сүзу">
+                <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Барлығы <span>9</span></button>
+                <button class="filter-btn" type="button" data-filter="Marvel" aria-pressed="false">Marvel</button>
+                <button class="filter-btn" type="button" data-filter="DC" aria-pressed="false">DC</button>
+                <button class="filter-btn favorites-filter" type="button" data-filter="favorites" aria-pressed="false"><span aria-hidden="true">♡</span> Таңдаулылар <span id="favoriteFilterCount">0</span></button>
+                <button class="reset-btn" id="resetFilters" type="button">Барлығын көрсету</button>
             </div>
 
-            <!-- 5. Чудо-женщина -->
-            <div class="hero-card" id="hero-wonder-woman" data-universe="DC">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8IhBDK5eLQX5iusCjcRjVeGxJeJ1-c-P6bftaKU6F1g&s=10" alt="Чудо-женщина">
-                    <div class="universe-badge dc">DC</div>
-                </div>
-                <div class="content">
-                    <h2>Чудо-женщина</h2>
-                    <p class="subtitle">Диана Принс</p>
-                    <p class="description">Темискира ханшайымы, әділеттілік үшін күреседі.</p>
-                    <button class="hero-btn" data-hero="Чудо-женщина">Таңдау</button>
-                </div>
+            <nav class="hero-navigation" aria-label="Батырларға жылдам өту">
+                <span>Жылдам өту</span>
+                <a href="#hero-spider-man">Өрмекші адам</a><a href="#hero-iron-man">Темір адам</a>
+                <a href="#hero-batman">Бэтмен</a><a href="#hero-captain-america">Капитан Америка</a>
+                <a href="#hero-wonder-woman">Ғажайып әйел</a><a href="#hero-thor">Тор</a>
+                <a href="#hero-superman">Супермен</a><a href="#hero-hulk">Халк</a>
+                <a href="#hero-black-widow">Қара жесір</a>
+            </nav>
+
+            <div class="heroes-grid" id="heroesGrid">
+                <article class="hero-card" id="hero-spider-man" data-universe="Marvel" data-name="Өрмекші адам" data-alias="spider-man peter parker">
+                    <div class="img-container" data-icon="🕸️"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCMUCuzT3hGnh6jxkEsWyqltjVkd4YPoh2LKYp3QrG6A&s=10" alt="Өрмекші адам" loading="lazy"><span class="universe-badge marvel">MARVEL</span><button class="favorite-btn" type="button" aria-label="Өрмекші адамды таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">ЖАС БАТЫР · №01</p><h3>Өрмекші адам</h3><p class="subtitle">Питер Паркер</p><p class="description">Өрмелеу қабілеті мен өрмекші түйсігі бар. Нью-Йоркті қорғап, әрдайым әлсіздерге көмектеседі.</p><button class="hero-btn" type="button" data-hero="Өрмекші адам">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-iron-man" data-universe="Marvel" data-name="Темір адам" data-alias="iron man tony stark">
+                    <div class="img-container" data-icon="⚙️"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFgpaV9VzRE5FU2q5gv5eZS7AdWNSH2yKSQ98hN8egeA&s" alt="Темір адам" loading="lazy"><span class="universe-badge marvel">MARVEL</span><button class="favorite-btn" type="button" aria-label="Темір адамды таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">ТЕХНОЛОГИЯ · №02</p><h3>Темір адам</h3><p class="subtitle">Тони Старк</p><p class="description">Өз қолымен қуатты сауыт жасаған өнертапқыш. Ақылын технологиямен біріктіріп, әлемді қорғайды.</p><button class="hero-btn" type="button" data-hero="Темір адам">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-batman" data-universe="DC" data-name="Бэтмен" data-alias="batman bruce wayne">
+                    <div class="img-container" data-icon="🦇"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbZjkbRdOa5D7sRUWX0Pw1C1bCzMsgWYemOJZJMKqpJw&s=10" alt="Бэтмен" loading="lazy"><span class="universe-badge dc">DC</span><button class="favorite-btn" type="button" aria-label="Бэтменді таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">ГОТЭМ ҚОРҒАУШЫСЫ · №03</p><h3>Бэтмен</h3><p class="subtitle">Брюс Уэйн</p><p class="description">Асқан зеректігі, дайындығы және құралдары арқылы Готэм қаласындағы қылмысқа қарсы тұрады.</p><button class="hero-btn" type="button" data-hero="Бэтмен">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-captain-america" data-universe="Marvel" data-name="Капитан Америка" data-alias="captain america steve rogers">
+                    <div class="img-container" data-icon="🛡️"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr3W1SkrNyaalAHPQ62VZv0PRL3WV-PNE7q81EnVBlQg&s=10" alt="Капитан Америка" loading="lazy"><span class="universe-badge marvel">MARVEL</span><button class="favorite-btn" type="button" aria-label="Капитан Американы таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">БІРІНШІ КЕК АЛУШЫ · №04</p><h3>Капитан Америка</h3><p class="subtitle">Стив Роджерс</p><p class="description">Батылдығы мен әділдікке адалдығы оны команданың көшбасшысына айналдырды. Белгісі — берік қалқан.</p><button class="hero-btn" type="button" data-hero="Капитан Америка">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-wonder-woman" data-universe="DC" data-name="Ғажайып әйел" data-alias="wonder woman diana prince">
+                    <div class="img-container" data-icon="⚔️"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8IhBDK5eLQX5iusCjcRjVeGxJeJ1-c-P6bftaKU6F1g&s" alt="Ғажайып әйел" loading="lazy"><span class="universe-badge dc">DC</span><button class="favorite-btn" type="button" aria-label="Ғажайып әйелді таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">АМАЗОНКА · №05</p><h3>Ғажайып әйел</h3><p class="subtitle">Диана Принс</p><p class="description">Темискира аралынан келген батыр. Күші мен мейірімін бейбітшілік пен әділдікке арнайды.</p><button class="hero-btn" type="button" data-hero="Ғажайып әйел">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-thor" data-universe="Marvel" data-name="Тор" data-alias="thor asgard">
+                    <div class="img-container" data-icon="⚡"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoYTlIuJOQI3fP4Ci7wkwWt8UqI27Px2I3xkAbDeDBVg7fynslh7ns44A&s=10" alt="Тор" loading="lazy"><span class="universe-badge marvel">MARVEL</span><button class="favorite-btn" type="button" aria-label="Торды таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">АСГАРД БАТЫРЫ · №06</p><h3>Тор</h3><p class="subtitle">Асгард ханзадасы</p><p class="description">Найзағайды басқарады және Мьёльнир балғасын қолданады. Достары мен Жерді қорғауға дайын.</p><button class="hero-btn" type="button" data-hero="Тор">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-superman" data-universe="DC" data-name="Супермен" data-alias="superman clark kent">
+                    <div class="img-container" data-icon="☀️"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyk44zhqkhapiKJlGTGrj3qzbqGlxBFQNprj4AjusDWw&s=10" alt="Супермен" loading="lazy"><span class="universe-badge dc">DC</span><button class="favorite-btn" type="button" aria-label="Суперменді таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">МЕТРОПОЛИС ҚОРҒАУШЫСЫ · №07</p><h3>Супермен</h3><p class="subtitle">Кларк Кент</p><p class="description">Криптоннан келген батыр. Адамдарға көмектесіп, Жерді қауіптен қорғайды.</p><button class="hero-btn" type="button" data-hero="Супермен">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-hulk" data-universe="Marvel" data-name="Халк" data-alias="hulk bruce banner">
+                    <div class="img-container" data-icon="💥"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8CsgqaESe7zkCUQEIvP02NQBkrs5g8_3Uy3UsGXFcyA&s" alt="Халк" loading="lazy"><span class="universe-badge marvel">MARVEL</span><button class="favorite-btn" type="button" aria-label="Халкты таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">ШЕКСІЗ КҮШ · №08</p><h3>Халк</h3><p class="subtitle">Брюс Бэннер</p><p class="description">Ғалым Брюс Бэннер ерекше күшке ие Халкке айналады. Ол өз күшін өзгелерді қорғауға жұмсайды.</p><button class="hero-btn" type="button" data-hero="Халк">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="hero-card" id="hero-black-widow" data-universe="Marvel" data-name="Қара жесір" data-alias="black widow natasha romanoff">
+                    <div class="img-container" data-icon="🕷️"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop" alt="Қара жесір" loading="lazy"><span class="universe-badge marvel">MARVEL</span><button class="favorite-btn" type="button" aria-label="Қара жесірді таңдаулыға қосу" aria-pressed="false" data-favorite>♡</button></div>
+                    <div class="content"><p class="card-kicker">ҚҰПИЯ АГЕНТ · №09</p><h3>Қара жесір</h3><p class="subtitle">Наташа Романофф</p><p class="description">Шебер тыңшы әрі жауынгер. Ақылы мен қайсарлығын Кек алушыларға көмектесуге жұмсайды.</p><button class="hero-btn" type="button" data-hero="Қара жесір">Кейіпкерді таңдау <span aria-hidden="true">↗</span></button></div>
+                </article>
             </div>
 
-            <!-- 6. Тор -->
-            <div class="hero-card" id="hero-thor" data-universe="Marvel">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoYTlIuJOQI3fP4Ci7wkwWt8UqI27Px2I3xkAbDeDBVg7fynslh7ns44A&s=10" alt="Тор">
-                    <div class="universe-badge marvel">Marvel</div>
-                </div>
-                <div class="content">
-                    <h2>Тор</h2>
-                    <p class="subtitle">Асгард құдайы</p>
-                    <p class="description">Найзағай құдайы, аты аңызға айналған Мьёльнир балғасының иесі.</p>
-                    <button class="hero-btn" data-hero="Тор">Таңдау</button>
-                </div>
+            <div class="no-results" id="noResults" hidden>
+                <span aria-hidden="true">✧</span><h3>Бұл жолы батыр табылмады</h3>
+                <p>Басқа ат жазып көр немесе сүзгіні тазала.</p>
+                <button class="button button-primary" id="emptyReset" type="button">Барлық батырды көрсету</button>
             </div>
+        </section>
 
-            <!-- 7. Супермен -->
-            <div class="hero-card" id="hero-superman" data-universe="DC">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyk44zhqkhapiKJlGTGrj3qzbqGlxBFQNprj4AjusDWw&s=10" alt="Супермен">
-                    <div class="universe-badge dc">DC</div>
-                </div>
-                <div class="content">
-                    <h2>Супермен</h2>
-                    <p class="subtitle">Кларк Кент</p>
-                    <p class="description">Криптоннан келген соңғы ұл, Жердің ең күшті қорғаушысы.</p>
-                    <button class="hero-btn" data-hero="Супермен">Таңдау</button>
-                </div>
-            </div>
+        <section class="about-section" id="about">
+            <div><p class="eyebrow">ЖОБА ТУРАЛЫ</p><h2>Батырлар әлеміне қош келдің</h2></div>
+            <p>Бұл галерея Marvel және DC кейіпкерлерін бір жерге жинайды. Іздеу мен сүзгіні қолданып батырларды тап, таңдаулыларыңа сақта. Таңдауларың осы құрылғыда есте қалады.</p>
+            <a class="favorite-page-link" href="khais-favorite-hero.html">Қатысушының кейіпкер беті <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
 
-            <!-- 8. Халк -->
-            <div class="hero-card" id="hero-hulk" data-universe="Marvel">
-                <div class="img-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8CsgqaESe7zkCUQEIvP02NQBkrs5g8_3Uy3UsGXFcyA&s=10" alt="Халк">
-                    <div class="universe-badge marvel">Marvel</div>
-                </div>
-                <div class="content">
-                    <h2>Халк</h2>
-                    <p class="subtitle">Брюс Бэннер</p>
-                    <p class="description">Ашуланған кезде құбыжыққа айналатын гениалды ғалым.</p>
-                    <button class="hero-btn" data-hero="Халк">Таңдау</button>
-                </div>
-            </div>
+    <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><span>БАТЫРЛАР <b>ӘЛЕМІ</b></span></a><p>HTML · CSS · JavaScript арқылы жасалған оқу жобасы</p><a href="#top" class="back-top">Жоғарыға ↑</a></footer>
 
-            <!-- 9. Черная Вдова -->
-            <div class="hero-card" id="hero-black-widow" data-universe="Marvel">
-                <div class="img-container">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop" alt="Черная Вдова">
-                    <div class="universe-badge marvel">Marvel</div>
-                </div>
-                <div class="content">
-                    <h2>Черная Вдова</h2>
-                    <p class="subtitle">Наташа Романофф</p>
-                    <p class="description">Элиталық тыңшы, ұрыс өнерінің шебері және Кек алушылар командасының маңызды мүшесі.</p>
-                    <button class="hero-btn" data-hero="Черная Вдова">Таңдау</button>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Ештеңе табылмады -->
-        <div class="no-results" id="noResults">
-            <span>😢</span>
-            <p>Ештеңе табылмады...</p>
-        </div>
+    <div class="modal-overlay" id="modalOverlay" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText" tabindex="-1">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Терезені жабу">×</button>
+            <p class="modal-kicker">СЕНІҢ ТАҢДАУЫҢ</p><div class="modal-icon" aria-hidden="true">✦</div>
+            <h2 class="modal-title" id="modalTitle">Батыр</h2><p class="modal-text" id="modalText">Сен осы батырды таңдадың.</p>
+            <div class="modal-actions"><button class="button button-primary" id="modalOk" type="button">Тамаша!</button><button class="button button-quiet" id="modalCloseSecondary" type="button">Жабу</button></div>
+        </section>
     </div>
-
-    <!-- Modal -->
-    <div class="modal-overlay" id="modalOverlay">
-        <div class="modal">
-            <button class="modal-close" id="modalClose">✕</button>
-            <div class="modal-icon">🦸</div>
-            <h3 class="modal-title" id="modalTitle">Кейіпкер</h3>
-            <p class="modal-text" id="modalText">Сіз кейіпкерді таңдадыңыз!</p>
-            <button class="modal-btn" id="modalOk">Керемет! 🚀</button>
-        </div>
-    </div>
-
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
 </body>
 </html>
