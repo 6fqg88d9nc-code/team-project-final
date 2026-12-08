@@ -1,0 +1,22 @@
+name: "Релизге арналған CI/CD тексеруі"
+about: "Нұсқа тегін жібергенде build қадамын іске қосу"
+title: "Релизге арналған CI/CD тексеруі"
+labels: [documentation]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Не істеу керек
+      value: "v* тегтері жіберілгенде CI/CD pipeline-ды іске қосу."
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Өзгеретін файлдар
+      value: ".github/workflows/ci-cd.yml, CHANGELOG.md"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Қабылдау шарты
+      value: "Релиз тегінде build сәтті өтеді; main push кезінде deploy demo job іске қосылады."

@@ -1,0 +1,30 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Репозиторийді жүктеу
+        uses: actions/checkout@v4
+      - name: Build қадамы
+        run: echo "Жоба сәтті жиналды"
+      - name: Тест қадамы
+        run: |
+          test -f index.html
+          test -f khais-favorite-hero.html
+          echo "HTML файлдары табылды"
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Шартты орналастыру
+        run: echo "Демо жоба орналастыру қадамына жетті"

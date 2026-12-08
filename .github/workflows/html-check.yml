@@ -1,0 +1,16 @@
+name: HTML Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm HTML project files are present
+        run: |
+          test -f index.html
+          test -f khais-favorite-hero.html
+          echo "HTML project files were found"

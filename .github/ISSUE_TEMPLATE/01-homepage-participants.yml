@@ -1,0 +1,22 @@
+name: "Басты бетке қатысушылар тізімін қосу"
+about: "Галереяның басты бетін толықтыру"
+title: "Басты бетке қатысушылар тізімін қосу"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Не істеу керек
+      value: "Қатысушылар мен олардың беттеріне өтетін сілтемелерді көрсету."
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Өзгеретін файлдар
+      value: "index.html"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Қабылдау шарты
+      value: "Әр қатысушының сілтемесі ашылып, бетте көрінуі керек."

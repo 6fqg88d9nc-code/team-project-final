@@ -1,0 +1,22 @@
+name: "HTML тексеру workflow-ын қосу"
+about: "Push және Pull Request кезінде жоба файлдарын тексеру"
+title: "HTML тексеру workflow-ын қосу"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Не істеу керек
+      value: "GitHub Actions арқылы негізгі HTML беттердің барын тексеру."
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Өзгеретін файлдар
+      value: ".github/workflows/html-check.yml"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Қабылдау шарты
+      value: "Workflow push және Pull Request кезінде сәтті орындалуы керек."
